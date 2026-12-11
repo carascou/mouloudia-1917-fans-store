@@ -1,0 +1,691 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة المسؤول | مولودية</title>
+  <style>
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3f4f6;
+      color: #222
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit
+    }
+
+    button {
+      cursor: pointer;
+      border: 0;
+      border-radius: 7px;
+      padding: 11px 16px
+    }
+
+    .login-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px
+    }
+
+    .login-box {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      width: 100%;
+      max-width: 390px;
+      box-shadow: 0 5px 25px #0001
+    }
+
+    h1,
+    h2 {
+      margin-top: 0
+    }
+
+    .login-box h1 {
+      text-align: center;
+      color: #c90020
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 12px;
+      margin: 7px 0 15px;
+      border: 1px solid #ddd;
+      border-radius: 7px;
+      background: white
+    }
+
+    .primary {
+      background: #c90020;
+      color: white
+    }
+
+    .secondary {
+      background: #222;
+      color: white
+    }
+
+    .danger {
+      background: #b00020;
+      color: white
+    }
+
+    .success {
+      background: #16834a;
+      color: white
+    }
+
+    button:hover {
+      opacity: .85
+    }
+
+    #dashboard {
+      display: none;
+      min-height: 100vh
+    }
+
+    .sidebar {
+      position: fixed;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 230px;
+      background: #171717;
+      color: white;
+      padding: 25px 15px
+    }
+
+    .sidebar h2 {
+      color: #e31b35;
+      text-align: center
+    }
+
+    .sidebar button {
+      width: 100%;
+      margin: 5px 0;
+      text-align: right;
+      background: transparent;
+      color: white
+    }
+
+    .sidebar button:hover,
+    .sidebar button.active {
+      background: #333
+    }
+
+    .main {
+      margin-right: 230px;
+      padding: 25px
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 25px
+    }
+
+    .panel {
+      display: none
+    }
+
+    .panel.active {
+      display: block
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      margin-bottom: 25px
+    }
+
+    .card,
+    .box {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 10px #00000008
+    }
+
+    .card small {
+      color: #777
+    }
+
+    .card strong {
+      display: block;
+      font-size: 25px;
+      margin-top: 12px
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: white;
+      border-radius: 10px
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 650px
+    }
+
+    th,
+    td {
+      padding: 13px;
+      text-align: right;
+      border-bottom: 1px solid #eee
+    }
+
+    th {
+      background: #fafafa
+    }
+
+    .actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap
+    }
+
+    .actions button {
+      padding: 8px 10px
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px
+    }
+
+    .full {
+      grid-column: 1/-1
+    }
+
+    .notice {
+      padding: 12px;
+      border-radius: 7px;
+      margin: 10px 0;
+      display: none
+    }
+
+    .error {
+      background: #ffe3e3;
+      color: #a00000
+    }
+
+    .ok {
+      background: #ddf8e7;
+      color: #075b2c
+    }
+
+    @media(max-width:800px) {
+      .sidebar {
+        position: static;
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        padding: 12px
+      }
+
+      .sidebar h2 {
+        width: 100%;
+        margin: 5px
+      }
+
+      .sidebar button {
+        width: auto;
+        flex: 1;
+        text-align: center;
+        font-size: 13px
+      }
+
+      .main {
+        margin: 0;
+        padding: 15px
+      }
+
+      .cards {
+        grid-template-columns: 1fr 1fr
+      }
+    }
+
+    @media(max-width:450px) {
+      .form-grid {
+        grid-template-columns: 1fr
+      }
+
+      .full {
+        grid-column: auto
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <section id="loginPage" class="login-page">
+    <div class="login-box">
+      <h1>مولودية</h1>
+      <h2 style="text-align:center">دخول المسؤول</h2>
+      <div id="loginNotice" class="notice error"></div>
+      <form id="loginForm">
+        <label>البريد الإلكتروني</label>
+        <input id="email" type="email" required autocomplete="username">
+        <label>كلمة المرور</label>
+        <input id="password" type="password" required autocomplete="current-password">
+        <button class="primary" style="width:100%">تسجيل الدخول</button>
+      </form>
+    </div>
+  </section>
+
+  <div id="dashboard">
+    <aside class="sidebar">
+      <h2>مولودية</h2>
+      <button class="active" data-panel="home">الرئيسية</button>
+      <button data-panel="products">المنتجات</button>
+      <button data-panel="orders">الطلبات</button>
+      <button data-panel="customers">الزبائن</button>
+      <button id="logoutBtn">تسجيل الخروج</button>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <h1 id="pageTitle">الرئيسية</h1>
+        <span>لوحة المسؤول</span>
+      </div>
+
+      <section id="home" class="panel active">
+        <div class="cards">
+          <div class="card">عدد المنتجات<strong id="totalProducts">0</strong></div>
+          <div class="card">عدد الطلبات<strong id="totalOrders">0</strong></div>
+          <div class="card">طلبات معلقة<strong id="pendingOrders">0</strong></div>
+          <div class="card">المبيعات المكتملة<strong id="totalSales">0 دج</strong></div>
+        </div>
+        <div class="box">
+          <h2>مرحباً بك في متجر مولودية</h2>
+          <p>يمكنك إدارة منتجاتك وطلبات زبائنك من هنا.</p>
+        </div>
+      </section>
+
+      <section id="products" class="panel">
+        <div class="box">
+          <h2>إضافة أو تعديل منتج</h2>
+          <div id="productNotice" class="notice"></div>
+          <form id="productForm">
+            <input type="hidden" id="productId">
+            <div class="form-grid">
+              <div><label>اسم المنتج</label><input id="pName" required></div>
+              <div><label>السعر بالدينار</label><input id="pPrice" type="number" min="0" required></div>
+              <div><label>الكمية في المخزون</label><input id="pStock" type="number" min="0" value="0" required></div>
+              <div><label>رابط الصورة</label><input id="pImage" placeholder="images/product.jpg"></div>
+              <div class="full"><label>الوصف</label><textarea id="pDescription" rows="3"></textarea></div>
+              <div><label>الحالة</label>
+                <select id="pStatus">
+                  <option value="active">نشط</option>
+                  <option value="inactive">غير نشط</option>
+                </select>
+              </div>
+              <div><label>النشر</label>
+                <select id="pPublished">
+                  <option value="1">منشور</option>
+                  <option value="0">غير منشور</option>
+                </select>
+              </div>
+            </div>
+            <button class="primary" type="submit">حفظ المنتج</button>
+            <button class="secondary" type="button" id="clearProduct">إلغاء</button>
+          </form>
+        </div>
+        <br>
+        <h2>قائمة المنتجات</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>الاسم</th>
+                <th>السعر</th>
+                <th>المخزون</th>
+                <th>الحالة</th>
+                <th>العمليات</th>
+              </tr>
+            </thead>
+            <tbody id="productsTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="orders" class="panel">
+        <h2>إدارة الطلبات</h2>
+        <div id="orderNotice" class="notice"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>رقم</th>
+                <th>الزبون</th>
+                <th>الهاتف</th>
+                <th>المجموع</th>
+                <th>الحالة</th>
+                <th>العمليات</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="customers" class="panel">
+        <h2>الزبائن</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>الاسم</th>
+                <th>الهاتف</th>
+                <th>العنوان</th>
+              </tr>
+            </thead>
+            <tbody id="customersTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    let products = [];
+    let orders = [];
+
+    async function api(url, options = {}) {
+      const response = await fetch(url, {
+        credentials: "same-origin",
+        ...options,
+        headers: {
+          ...(options.body ? { "Content-Type": "application/json" } : {}),
+          ...(options.headers || {})
+        }
+      });
+
+      const text = await response.text();
+      let data = {};
+      try { data = text ? JSON.parse(text) : {}; }
+      catch { throw new Error("استجابة غير صالحة من السيرفر"); }
+
+      if (!response.ok) {
+        throw new Error(data.error || data.message || "حدث خطأ في الطلب");
+      }
+      return data;
+    }
+
+    function arrayFrom(data, key) {
+      if (Array.isArray(data)) return data;
+      if (Array.isArray(data[key])) return data[key];
+      if (Array.isArray(data.items)) return data.items;
+      if (Array.isArray(data.data)) return data.data;
+      return [];
+    }
+
+    function showNotice(id, message, type = "error") {
+      const el = $(id);
+      el.textContent = message;
+      el.className = "notice " + type;
+      el.style.display = "block";
+    }
+
+    function hideNotice(id) {
+      $(id).style.display = "none";
+    }
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[c]);
+    }
+
+    function showLogin() {
+      $("loginPage").style.display = "flex";
+      $("dashboard").style.display = "none";
+    }
+
+    function showDashboard() {
+      $("loginPage").style.display = "none";
+      $("dashboard").style.display = "block";
+    }
+
+    $("loginForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      hideNotice("loginNotice");
+      try {
+        await api("/api/admin/login", {
+          method: "POST",
+          body: JSON.stringify({
+            email: $("email").value.trim(),
+            password: $("password").value
+          })
+        });
+        $("password").value = "";
+        showDashboard();
+        await loadAll();
+      } catch (err) {
+        showNotice("loginNotice", err.message);
+      }
+    });
+
+    async function checkSession() {
+      try {
+        await api("/api/admin/me");
+        showDashboard();
+        await loadAll();
+      } catch {
+        showLogin();
+      }
+    }
+
+    async function loadProducts() {
+      const data = await api("/api/admin/products");
+      products = arrayFrom(data, "products");
+      renderProducts();
+    }
+
+    async function loadOrders() {
+      const data = await api("/api/admin/orders");
+      orders = arrayFrom(data, "orders");
+      renderOrders();
+    }
+
+    async function loadAll() {
+      try {
+        await Promise.all([loadProducts(), loadOrders()]);
+        updateStats();
+      } catch (err) {
+        alert("تعذر تحميل البيانات: " + err.message);
+      }
+    }
+
+    function renderProducts() {
+      $("productsTable").innerHTML = products.map(p => `
+    <tr>
+      <td>${escapeHTML(p.name)}</td>
+      <td>${Number(p.price || 0).toLocaleString("ar-DZ")} دج</td>
+      <td>${Number(p.stock || 0)}</td>
+      <td>${escapeHTML(p.status || "")}</td>
+      <td class="actions">
+        <button class="secondary" data-edit="${Number(p.id)}">تعديل</button>
+        <button class="danger" data-delete="${Number(p.id)}">حذف</button>
+      </td>
+    </tr>
+  `).join("") || '<tr><td colspan="5">لا توجد منتجات</td></tr>';
+    }
+
+    function renderOrders() {
+      $("ordersTable").innerHTML = orders.map(o => `
+    <tr>
+      <td>${Number(o.id)}</td>
+      <td>${escapeHTML(o.customer_name)}</td>
+      <td>${escapeHTML(o.phone)}</td>
+      <td>${Number(o.total || 0).toLocaleString("ar-DZ")} دج</td>
+      <td>
+        <select data-status="${Number(o.id)}">
+          ${["pending", "confirmed", "shipped", "delivered", "cancelled"].map(s =>
+        `<option value="${s}" ${o.status === s ? "selected" : ""}>${s}</option>`
+      ).join("")}
+        </select>
+      </td>
+      <td><button class="danger" data-order-delete="${Number(o.id)}">حذف</button></td>
+    </tr>
+  `).join("") || '<tr><td colspan="6">لا توجد طلبات</td></tr>';
+
+      const customers = new Map();
+      orders.forEach(o => {
+        const key = o.phone || o.customer_name;
+        if (key && !customers.has(key)) customers.set(key, o);
+      });
+
+      $("customersTable").innerHTML = [...customers.values()].map(o => `
+    <tr><td>${escapeHTML(o.customer_name)}</td>
+    <td>${escapeHTML(o.phone)}</td>
+    <td>${escapeHTML(o.address)}</td></tr>
+  `).join("") || '<tr><td colspan="3">لا يوجد زبائن</td></tr>';
+    }
+
+    function updateStats() {
+      $("totalProducts").textContent = products.length;
+      $("totalOrders").textContent = orders.length;
+      $("pendingOrders").textContent = orders.filter(o => o.status === "pending").length;
+      const sales = orders.filter(o => o.status === "delivered")
+        .reduce((sum, o) => sum + Number(o.total || 0), 0);
+      $("totalSales").textContent = sales.toLocaleString("ar-DZ") + " دج";
+    }
+
+    $("productForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      hideNotice("productNotice");
+      const id = $("productId").value;
+      const product = {
+        name: $("pName").value.trim(),
+        description: $("pDescription").value.trim(),
+        price: Number($("pPrice").value),
+        stock: Number($("pStock").value),
+        image: $("pImage").value.trim(),
+        status: $("pStatus").value,
+        is_published: Number($("pPublished").value)
+      };
+
+      try {
+        await api(id ? `/api/admin/products/${id}` : "/api/admin/products", {
+          method: id ? "PUT" : "POST",
+          body: JSON.stringify(product)
+        });
+        showNotice("productNotice", "تم حفظ المنتج بنجاح", "ok");
+        $("productForm").reset();
+        $("productId").value = "";
+        await loadProducts();
+        updateStats();
+      } catch (err) {
+        showNotice("productNotice", err.message);
+      }
+    });
+
+    $("productsTable").addEventListener("click", async e => {
+      const editId = e.target.dataset.edit;
+      const deleteId = e.target.dataset.delete;
+
+      if (editId) {
+        const p = products.find(x => Number(x.id) === Number(editId));
+        if (!p) return;
+        $("productId").value = p.id;
+        $("pName").value = p.name || "";
+        $("pDescription").value = p.description || "";
+        $("pPrice").value = p.price || 0;
+        $("pStock").value = p.stock || 0;
+        $("pImage").value = p.image || "";
+        $("pStatus").value = p.status || "active";
+        $("pPublished").value = Number(p.is_published) ? "1" : "0";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      if (deleteId && confirm("هل أنت متأكد من حذف هذا المنتج؟")) {
+        try {
+          await api(`/api/admin/products/${deleteId}`, { method: "DELETE" });
+          await loadProducts();
+          updateStats();
+        } catch (err) {
+          alert(err.message);
+        }
+      }
+    });
+
+    $("clearProduct").addEventListener("click", () => {
+      $("productForm").reset();
+      $("productId").value = "";
+      hideNotice("productNotice");
+    });
+
+    $("ordersTable").addEventListener("change", async e => {
+      const id = e.target.dataset.status;
+      if (!id) return;
+      try {
+        await api(`/api/admin/orders/${id}/status`, {
+          method: "PATCH",
+          body: JSON.stringify({ status: e.target.value })
+        });
+        showNotice("orderNotice", "تم تحديث حالة الطلب", "ok");
+        await loadOrders();
+        updateStats();
+      } catch (err) {
+        showNotice("orderNotice", err.message);
+        await loadOrders();
+      }
+    });
+
+    $("ordersTable").addEventListener("click", async e => {
+      const id = e.target.dataset.orderDelete;
+      if (!id || !confirm("هل تريد حذف هذا الطلب؟")) return;
+      try {
+        await api(`/api/admin/orders/${id}`, { method: "DELETE" });
+        await loadOrders();
+        updateStats();
+      } catch (err) {
+        showNotice("orderNotice", err.message);
+      }
+    });
+
+    document.querySelectorAll("[data-panel]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-panel]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        $(btn.dataset.panel).classList.add("active");
+        $("pageTitle").textContent = btn.textContent;
+      });
+    });
+
+    $("logoutBtn").addEventListener("click", async () => {
+      try { await api("/api/admin/logout", { method: "POST" }); }
+      catch (err) { alert(err.message); }
+      showLogin();
+    });
+
+    checkSession();
+  </script>
+</body>
+
+</html>

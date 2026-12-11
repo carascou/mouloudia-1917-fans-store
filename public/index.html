@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mouloudia 1917 Store | المتجر الرسمي</title>
+  <style>
+    :root {
+      --bg-dark: #0a0a0c;
+      --bg-card: #141418;
+      --bg-card-hover: #1b1b21;
+      --primary-red: #d90429;
+      --primary-red-glow: rgba(217, 4, 41, 0.45);
+      --primary-red-dark: #9b001c;
+      --pure-white: #ffffff;
+      --muted-white: #b8b8c2;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Tahoma, Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--pure-white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 10, 12, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0.9rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--pure-white);
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, var(--primary-red), var(--primary-red-dark));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.95rem;
+      box-shadow: 0 0 18px var(--primary-red-glow);
+      border: 2px solid var(--pure-white);
+    }
+
+    .brand-text h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      color: var(--primary-red);
+    }
+
+    .brand-text small {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted-white);
+      letter-spacing: 2px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-lang {
+      background: transparent;
+      color: var(--pure-white);
+      border: 1px solid var(--border-subtle);
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: var(--transition);
+    }
+
+    .btn-lang:hover {
+      border-color: var(--primary-red);
+      background: rgba(217, 4, 41, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .btn-cart {
+      position: relative;
+      background: var(--primary-red);
+      color: var(--pure-white);
+      border: none;
+      padding: 0.55rem 1.15rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 4px 16px var(--primary-red-glow);
+      transition: var(--transition);
+    }
+
+    .btn-cart:hover {
+      background: var(--primary-red-dark);
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    .cart-count {
+      background: var(--pure-white);
+      color: var(--bg-dark);
+      font-size: 0.75rem;
+      font-weight: 900;
+      min-width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 5px;
+      transition: transform 0.25s ease;
+    }
+
+    .cart-count.bump {
+      transform: scale(1.35);
+    }
+
+    .hero {
+      position: relative;
+      padding: 4.5rem 5% 3.5rem;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(217, 4, 41, 0.22), transparent 60%),
+        linear-gradient(180deg, #0f0f13 0%, var(--bg-dark) 100%);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      background: rgba(217, 4, 41, 0.14);
+      border: 1px solid rgba(217, 4, 41, 0.4);
+      color: #ff4d6d;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero h2 {
+      font-size: clamp(1.9rem, 4.5vw, 3.2rem);
+      font-weight: 900;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero h2 span {
+      color: var(--primary-red);
+      text-shadow: 0 0 25px var(--primary-red-glow);
+    }
+
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto 2rem;
+      color: var(--muted-white);
+      font-size: 1.05rem;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--pure-white);
+      color: var(--bg-dark);
+      text-decoration: none;
+      padding: 0.85rem 2rem;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      transition: var(--transition);
+    }
+
+    .hero-cta:hover {
+      background: var(--primary-red);
+      color: var(--pure-white);
+      box-shadow: 0 10px 28px var(--primary-red-glow);
+      transform: translateY(-3px);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2.5rem 5% 5rem;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-header h3 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      position: relative;
+      padding-inline-start: 0.9rem;
+    }
+
+    .section-header h3::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: 0;
+      top: 15%;
+      height: 70%;
+      width: 4px;
+      background: var(--primary-red);
+      border-radius: 4px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      color: var(--muted-white);
+      border: 1px solid var(--border-subtle);
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--primary-red);
+      color: var(--pure-white);
+      border-color: var(--primary-red);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.6rem;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      background: var(--bg-card-hover);
+      border-color: rgba(217, 4, 41, 0.55);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55), 0 0 20px rgba(217, 4, 41, 0.18);
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 14px;
+      inset-inline-start: 14px;
+      background: var(--primary-red);
+      color: var(--pure-white);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      z-index: 2;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .product-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: radial-gradient(circle at center, #25080e 0%, #0d0d10 100%);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .product-card:hover .product-img-wrap img {
+      transform: scale(1.06);
+    }
+
+    .product-body {
+      padding: 1.3rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .product-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 0.3rem;
+    }
+
+    .product-desc {
+      font-size: 0.85rem;
+      color: var(--muted-white);
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .price {
+      font-size: 1.25rem;
+      font-weight: 900;
+    }
+
+    .price span {
+      color: var(--primary-red);
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin-inline-start: 3px;
+    }
+
+    .btn-add {
+      background: var(--pure-white);
+      color: var(--bg-dark);
+      border: none;
+      padding: 0.6rem 1.1rem;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-add:hover {
+      background: var(--primary-red);
+      color: var(--pure-white);
+      box-shadow: 0 6px 18px var(--primary-red-glow);
+      transform: scale(1.04);
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 199;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      inset-inline-end: 0;
+      width: 100%;
+      max-width: 420px;
+      background: #111115;
+      border-inline-start: 1px solid var(--border-subtle);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.38s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    html[dir="rtl"] .cart-drawer {
+      transform: translateX(-100%);
+    }
+
+    .cart-drawer.open {
+      transform: translateX(0) !important;
+    }
+
+    .cart-header {
+      padding: 1.3rem 1.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn-close {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--pure-white);
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: var(--transition);
+    }
+
+    .btn-close:hover {
+      background: var(--primary-red);
+      transform: rotate(90deg);
+    }
+
+    .cart-items {
+      flex-grow: 1;
+      overflow-y: auto;
+      padding: 1.2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .empty-cart {
+      text-align: center;
+      color: var(--muted-white);
+      margin: auto 0;
+      padding: 2rem 1rem;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 0.75rem;
+      border-radius: 12px;
+    }
+
+    .cart-item img {
+      width: 58px;
+      height: 70px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #1d1d24;
+    }
+
+    .cart-item-info {
+      flex-grow: 1;
+    }
+
+    .cart-item-info h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .cart-item-info p {
+      font-size: 0.85rem;
+      color: var(--primary-red);
+      font-weight: 800;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background: #1f1f26;
+      color: var(--pure-white);
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .qty-btn:hover {
+      background: var(--primary-red);
+      border-color: var(--primary-red);
+    }
+
+    .cart-footer {
+      padding: 1.3rem 1.5rem;
+      border-top: 1px solid var(--border-subtle);
+      background: #0d0d10;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .total-row span:last-child {
+      color: var(--primary-red);
+      font-size: 1.35rem;
+    }
+
+    .btn-checkout {
+      width: 100%;
+      padding: 0.95rem;
+      border: none;
+      border-radius: 12px;
+      background: var(--primary-red);
+      color: var(--pure-white);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 20px var(--primary-red-glow);
+      transition: var(--transition);
+    }
+
+    .btn-checkout:hover {
+      background: var(--primary-red-dark);
+      transform: translateY(-2px);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      inset-inline-start: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--pure-white);
+      color: var(--bg-dark);
+      padding: 0.8rem 1.5rem;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+      border-bottom: 3px solid var(--primary-red);
+      z-index: 300;
+      opacity: 0;
+      transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+      pointer-events: none;
+    }
+
+    html[dir="rtl"] .toast {
+      transform: translateX(50%) translateY(100px);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    html[dir="rtl"] .toast.show {
+      transform: translateX(50%) translateY(0);
+    }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 2rem 5%;
+      text-align: center;
+      color: var(--muted-white);
+      font-size: 0.85rem;
+      background: #070709;
+    }
+
+    @media (max-width: 600px) {
+      .brand-text small {
+        display: none;
+      }
+
+      .hero {
+        padding: 3.2rem 5% 2.5rem;
+      }
+
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a href="#" class="brand">
+      <div class="brand-badge">M17</div>
+      <div class="brand-text">
+        <h1>Mouloudia <span>1917</span></h1>
+        <small>OFFICIAL FAN STORE</small>
+      </div>
+    </a>
+
+    <div class="nav-actions">
+      <button class="btn-lang" id="langToggle" onclick="toggleLanguage()">FR</button>
+      <button class="btn-cart" onclick="toggleCart(true)">
+        <span data-i18n="cartBtn">السلة</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <span class="hero-tag" data-i18n="heroTag">تشكيلة حصرية لعشاق الحمرا والبيضا 🔴⚪</span>
+    <h2 data-i18n="heroTitle">أناقة <span>مولودية 1917</span> في كل تفاصيلك</h2>
+    <p data-i18n="heroSubtitle">منتجات مصممة بجودة عالية وتفاصيل تعكس روح مولودية 1917. اطلب قطعتك الآن بكل سهولة.</p>
+    <a href="#products" class="hero-cta" data-i18n="heroCta">تصفح المنتجات ↓</a>
+  </section>
+
+  <main class="container" id="products">
+    <div class="section-header">
+      <h3 data-i18n="productsHeading">منتجات المتجر</h3>
+      <div class="filters">
+        <button class="filter-btn active" onclick="filterProducts('all', this)" data-i18n="filterAll">الكل</button>
+        <button class="filter-btn" onclick="filterProducts('wear', this)" data-i18n="filterWear">ملابس
+          وإكسسوارات</button>
+        <button class="filter-btn" onclick="filterProducts('decor', this)" data-i18n="filterDecor">ديكور وهدايا</button>
+      </div>
+    </div>
+
+    <div class="products-grid" id="productsGrid"></div>
+  </main>
+
+  <div class="overlay" id="overlay" onclick="toggleCart(false)"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3 data-i18n="cartTitle">سلة المشتريات</h3>
+      <button class="btn-close" onclick="toggleCart(false)">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="total-row">
+        <span data-i18n="totalLabel">المجموع الإجمالي:</span>
+        <span id="cartTotal">0 DA</span>
+      </div>
+      <button class="btn-checkout" onclick="checkoutDemo()" data-i18n="checkoutBtn">تأكيد الطلب التجريبي</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast"></div>
+
+  <footer>
+    <p>© 2026 <strong>Mouloudia 1917 Store</strong> — <span data-i18n="footerNote">جميع الحقوق محفوظة لعشاق الحمرا
+        والبيضا.</span></p>
+  </footer>
+
+  <script>
+    function createFallbackSVG(label, iconText) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="500" height="625" viewBox="0 0 500 625">
+          <defs>
+            <radialGradient id="g" cx="50%" cy="45%" r="60%">
+              <stop offset="0%" stop-color="#8b0018"/>
+              <stop offset="100%" stop-color="#0d0d10"/>
+            </radialGradient>
+          </defs>
+          <rect width="500" height="625" fill="url(#g)"/>
+          <circle cx="250" cy="312" r="195" fill="none" stroke="#d90429" stroke-width="5"/>
+          <text x="250" y="135" fill="#ffffff" font-family="sans-serif" font-size="30" font-weight="900" text-anchor="middle">MOULOUDIA 1917</text>
+          <text x="250" y="168" fill="#d90429" font-family="sans-serif" font-size="16" font-weight="700" letter-spacing="6" text-anchor="middle">STORE • 1917</text>
+          <text x="250" y="340" font-size="115" text-anchor="middle">${iconText}</text>
+          <rect x="120" y="445" width="260" height="46" rx="23" fill="#d90429"/>
+          <text x="250" y="475" fill="#ffffff" font-family="sans-serif" font-size="18" font-weight="800" text-anchor="middle">${label}</text>
+        </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function escapeAttr(val) {
+      return String(val ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[c]);
+    }
+
+    let products = [
+      {
+        id: 1,
+        category: "wear",
+        price: 2500,
+        image: "12198_2.jpg",
+        fallback: createFallbackSVG("MAILLOT 1917", "👕"),
+        badge: { ar: "الأكثر طلباً", fr: "Best-seller" },
+        name: { ar: "تريكو مولودية 1917", fr: "Maillot Mouloudia 1917" },
+        desc: {
+          ar: "قميص رياضي فاخر بالأحمر والأبيض مع شعار النادي وتفاصيل 1917.",
+          fr: "Maillot premium rouge et blanc avec écusson et détails 1917."
+        }
+      },
+      {
+        id: 2,
+        category: "wear",
+        price: 2000,
+        image: "12194_2.jpg",
+        fallback: createFallbackSVG("CASQUETTE 1917", "🧢"),
+        badge: { ar: "جديد", fr: "Nouveau" },
+        name: { ar: "خوذة (كاسكيت) 1917", fr: "Casquette Le Style 1917" },
+        desc: {
+          ar: "كاسكيت حمراء بتطريز عالي الجودة وشعار مولودية 1917.",
+          fr: "Casquette rouge brodée haute qualité avec emblème Mouloudia 1917."
+        }
+      },
+      {
+        id: 3,
+        category: "decor",
+        price: 1500,
+        image: "12196_2.jpg",
+        fallback: createFallbackSVG("CADRE 1917", "🖼️"),
+        badge: { ar: "ديكور فاخر", fr: "Déco HD" },
+        name: { ar: "إطار حائطي (Cadre)", fr: "Cadre Mural 1917" },
+        desc: {
+          ar: "إطار أسود أنيق بطباعة HD وأجواء المدرجات الحمراء.",
+          fr: "Cadre noir élégant impression HD et ambiance virage 1917."
+        }
+      },
+      {
+        id: 4,
+        category: "decor",
+        price: 600,
+        image: "12199_2.jpg",
+        fallback: createFallbackSVG("MUG 1917", "☕"),
+        badge: { ar: "تخصيص", fr: "Personnalisable" },
+        name: { ar: "كأس مطبوع (Mug)", fr: "Mug Imprimé 1917" },
+        desc: {
+          ar: "كأس سيراميك أبيض وأحمر مطبوع بشعار مولودية 1917 المقاوم للحرارة.",
+          fr: "Mug céramique rouge & blanc avec impression haute résistance 1917."
+        }
+      },
+      {
+        id: 5,
+        category: "decor",
+        price: 350,
+        image: "12197_2.jpg",
+        fallback: createFallbackSVG("STICKERS 1917", "🏷️"),
+        badge: { ar: "مقاوم للماء", fr: "Waterproof" },
+        name: { ar: "ورقة ستيكرز (Stickers)", fr: "Planche Stickers 1917" },
+        desc: {
+          ar: "مجموعة ملصقات متنوعة بتصاميم عصرية عالية الجودة ومتينة.",
+          fr: "Pack de stickers variés résistants et durables aux couleurs 1917."
+        }
+      },
+      {
+        id: 6,
+        category: "wear",
+        price: 300,
+        image: "12195_2.jpg",
+        fallback: createFallbackSVG("PORTE-CLÉS 1917", "🔑"),
+        badge: { ar: "معدني", fr: "Métal" },
+        name: { ar: "حامل مفاتيح (Porte-clés)", fr: "Porte-clés 1917" },
+        desc: {
+          ar: "ميدالية مفاتيح معدنية أنيقة بشعار مولودية 1917.",
+          fr: "Porte-clés métallique finition brillante avec logo 1917."
+        }
+      }
+    ];
+
+    const translations = {
+      ar: {
+        cartBtn: "السلة",
+        heroTag: "تشكيلة حصرية لعشاق الحمرا والبيضا 🔴⚪",
+        heroTitle: "أناقة <span>مولودية 1917</span> في كل تفاصيلك",
+        heroSubtitle: "منتجات مصممة بجودة عالية وتفاصيل تعكس روح مولودية 1917. اطلب قطعتك الآن بكل سهولة.",
+        heroCta: "تصفح المنتجات ↓",
+        productsHeading: "منتجات المتجر",
+        filterAll: "الكل",
+        filterWear: "ملابس وإكسسوارات",
+        filterDecor: "ديكور وهدايا",
+        addToCart: "أضف للسلة +",
+        cartTitle: "سلة المشتريات",
+        emptyCart: "سلتك فارغة حالياً. اختر منتجاتك المفضلة!",
+        totalLabel: "المجموع الإجمالي:",
+        checkoutBtn: "تأكيد الطلب التجريبي",
+        footerNote: "جميع الحقوق محفوظة لعشاق الحمرا والبيضا.",
+        addedToast: "تمت إضافة المنتج إلى السلة ✓",
+        orderSuccess: "شكراً لك! تم تسجيل طلبك بنجاح 🎉",
+        emptyWarn: "السلة فارغة! أضف منتجاً أولاً."
+      },
+      fr: {
+        cartBtn: "Panier",
+        heroTag: "Collection exclusive pour les vrais supporters 🔴⚪",
+        heroTitle: "Le Style <span>Mouloudia 1917</span> au quotidien",
+        heroSubtitle: "Des articles premium conçus avec passion aux couleurs de Mouloudia 1917. Commandez votre pièce en quelques clics.",
+        heroCta: "Découvrir la boutique ↓",
+        productsHeading: "Nos Produits",
+        filterAll: "Tout",
+        filterWear: "Mode & Accessoires",
+        filterDecor: "Déco & Cadeaux",
+        addToCart: "Ajouter +",
+        cartTitle: "Votre Panier",
+        emptyCart: "Votre panier est vide. Choisissez vos articles préférés !",
+        totalLabel: "Total général :",
+        checkoutBtn: "Valider la commande",
+        footerNote: "Tous droits réservés aux amoureux du Rouge et Blanc.",
+        addedToast: "Article ajouté au panier ✓",
+        orderSuccess: "Merci ! Votre commande a été enregistrée 🎉",
+        emptyWarn: "Votre panier est vide !"
+      }
+    };
+
+    let currentLang = "ar";
+    let currentFilter = "all";
+    let cart = [];
+
+    function renderProducts() {
+      const grid = document.getElementById("productsGrid");
+      const filtered = currentFilter === "all"
+        ? products
+        : products.filter(p => p.category === currentFilter);
+
+      grid.innerHTML = filtered.map(product => `
+        <article class="product-card">
+          <span class="product-badge">${escapeAttr(product.badge[currentLang])}</span>
+          <div class="product-img-wrap">
+            <img
+              src="${escapeAttr(product.image)}"
+              alt="${escapeAttr(product.name[currentLang])}"
+              onerror="this.onerror=null; this.src='${escapeAttr(product.fallback)}';"
+            />
+          </div>
+          <div class="product-body">
+            <div>
+              <h4 class="product-title">${escapeAttr(product.name[currentLang])}</h4>
+              <p class="product-desc">${escapeAttr(product.desc[currentLang])}</p>
+            </div>
+            <div class="product-footer">
+              <div class="price">${Number(product.price).toLocaleString()}<span>DA</span></div>
+              <button class="btn-add" onclick="addToCart(${Number(product.id)})">
+                ${translations[currentLang].addToCart}
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function filterProducts(category, btn) {
+      currentFilter = category;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderProducts();
+    }
+
+    function addToCart(productId) {
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: productId, qty: 1 });
+      }
+      updateCartUI();
+      showToast(translations[currentLang].addedToast);
+
+      const badge = document.getElementById("cartCount");
+      badge.classList.remove("bump");
+      void badge.offsetWidth;
+      badge.classList.add("bump");
+    }
+
+    function changeQty(productId, delta) {
+      const item = cart.find(i => i.id === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== productId);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cartCount").textContent = totalItems;
+
+      const container = document.getElementById("cartItems");
+      if (cart.length === 0) {
+        container.innerHTML = `<div class="empty-cart">${translations[currentLang].emptyCart}</div>`;
+        document.getElementById("cartTotal").textContent = "0 DA";
+        return;
+      }
+
+      let totalAmount = 0;
+      container.innerHTML = cart.map(item => {
+        const product = products.find(p => Number(p.id) === Number(item.id));
+        if (!product) return "";
+        totalAmount += Number(product.price) * item.qty;
+        return `
+          <div class="cart-item">
+            <img
+              src="${escapeAttr(product.image)}"
+              alt="${escapeAttr(product.name[currentLang])}"
+              onerror="this.onerror=null; this.src='${escapeAttr(product.fallback)}';"
+            />
+            <div class="cart-item-info">
+              <h4>${escapeAttr(product.name[currentLang])}</h4>
+              <p>${(Number(product.price) * item.qty).toLocaleString()} DA</p>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="changeQty(${Number(product.id)}, -1)">-</button>
+              <span>${item.qty}</span>
+              <button class="qty-btn" onclick="changeQty(${Number(product.id)}, 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("cartTotal").textContent = `${totalAmount.toLocaleString()} DA`;
+    }
+
+    function toggleCart(open) {
+      document.getElementById("cartDrawer").classList.toggle("open", open);
+      document.getElementById("overlay").classList.toggle("open", open);
+    }
+
+    async function submitCustomerOrder(orderFormData, cartItems) {
+      const payload = {
+        first_name: orderFormData.first_name,
+        last_name: orderFormData.last_name,
+        phone: orderFormData.phone,
+        wilaya: orderFormData.wilaya,
+        municipality: orderFormData.municipality,
+        address: orderFormData.address,
+        items: cartItems.map(item => ({
+          product_id: Number(item.product_id ?? item.id),
+          quantity: Number(item.quantity ?? item.qty)
+        }))
+      };
+
+      const response = await fetch("/api/orders", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(payload)
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "تعذر إرسال الطلب");
+      }
+
+      return data;
+    }
+
+    async function checkoutDemo() {
+      if (!Array.isArray(cart) || cart.length === 0) {
+        showToast(translations[currentLang].emptyWarn);
+        return;
+      }
+
+      const first_name = prompt("أدخل الاسم الأول:");
+      if (!first_name || !first_name.trim()) return;
+
+      const last_name = prompt("أدخل اللقب:");
+      if (!last_name || !last_name.trim()) return;
+
+      const phone = prompt("أدخل رقم الهاتف:");
+      if (!phone || !phone.trim()) return;
+
+      const wilaya = prompt("أدخل الولاية:");
+      if (!wilaya || !wilaya.trim()) return;
+
+      const municipality = prompt("أدخل البلدية:");
+      if (!municipality || !municipality.trim()) return;
+
+      const address = prompt("أدخل العنوان الكامل:");
+      if (!address || !address.trim()) return;
+
+      try {
+        const result = await submitCustomerOrder(
+          {
+            first_name: first_name.trim(),
+            last_name: last_name.trim(),
+            phone: phone.trim(),
+            wilaya: wilaya.trim(),
+            municipality: municipality.trim(),
+            address: address.trim()
+          },
+          cart
+        );
+
+        const orderNumber =
+          result?.orderId ??
+          result?.id ??
+          result?.order?.id ??
+          result?.order_id ??
+          "تم التسجيل";
+
+        cart = [];
+        updateCartUI();
+        toggleCart(false);
+        showToast(`${translations[currentLang].orderSuccess} - رقم الطلب: #${orderNumber}`);
+        await loadStoreProducts();
+      } catch (error) {
+        showToast(error.message || "حدث خطأ أثناء إرسال الطلب.");
+      }
+    }
+
+    async function loadStoreProducts() {
+      try {
+        const res = await fetch("/api/products");
+        if (!res.ok) return;
+        const dbProducts = await res.json();
+        if (Array.isArray(dbProducts) && dbProducts.length > 0) {
+          products = dbProducts.map(p => ({
+            id: Number(p.id),
+            category: p.category === "decor" ? "decor" : "wear",
+            price: Number(p.price) || 0,
+            stock: Number(p.stock) ?? 0,
+            image: p.image || "",
+            fallback: createFallbackSVG(String(p.name || "1917").slice(0, 14).toUpperCase(), "🔴"),
+            badge: { ar: "متوفر", fr: "Disponible" },
+            name: { ar: p.name || "", fr: p.name || "" },
+            desc: { ar: p.description || "", fr: p.description || "" }
+          }));
+          renderProducts();
+          updateCartUI();
+        }
+      } catch (err) {
+        console.warn("تعذر جلب المنتجات من السيرفر:", err);
+      }
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === "ar" ? "fr" : "ar";
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+      document.getElementById("langToggle").textContent = currentLang === "ar" ? "FR" : "عربي";
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (translations[currentLang][key]) {
+          el.innerHTML = translations[currentLang][key];
+        }
+      });
+
+      renderProducts();
+      updateCartUI();
+    }
+
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    renderProducts();
+    updateCartUI();
+    loadStoreProducts();
+  </script>
+</body>
+
+</html>
