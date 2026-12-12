@@ -399,7 +399,42 @@ app.use((err, req, res, next) => {
         message: "تعذر تنفيذ العملية"
     });
 });
+const bcryptAdmin = require("bcryptjs");
+const dbAdmin = require("./database");
 
+async function ensureAdminOnStart() {
+  const adminEmail = process.env.ADMIN_EMAIL;
+  const adminPassword = process.env.ADMIN_PASSWORD;
+  if (!adminEmail || !adminPassword || adminPassword.length < 12) return;
+
+  try {
+    dbAdmin.exec(`
+      CREATE TABLE IF NOT EXISTS admins (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        email TEXT NOT NULL UNIQUE,
+        password_hash TEXT NOT NULL,
+        role TEXT NOT NULL DEFAULT 'admin',
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+      )
+    `);
+
+    const existing = dbAdmin
+      .prepare("SELECT id FROM admins WHERE email = ?")
+      .get(adminEmail);
+
+    if (!existing) {
+      const hash = bcryptAdmin.hashSync(adminPassword, 12);
+      dbAdmin
+        .prepare("INSERT INTO admins (email, password_hash, role) VALUES (?, ?, 'admin')")
+        .run(adminEmail, hash);
+      console.log("تم إنشاء حساب المسؤول تلقائياً.");
+    }
+  } catch (err) {
+    console.error("خطأ في إنشاء حساب المسؤول:", err);
+  }
+}
+
+ensureAdminOnStart();
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
