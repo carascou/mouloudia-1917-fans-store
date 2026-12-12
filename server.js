@@ -435,6 +435,39 @@ async function ensureAdminOnStart() {
 }
 
 ensureAdminOnStart();
+function ensureProductsOnStart() {
+  const defaultProducts = [
+    {
+      name: "تريكو مولودية 1917",
+      description: "قميص رياضي فاخر بالأحمر والأبيض مع شعار النادي وتفاصيل 1917.",
+      price: 2500,
+      stock: 20,
+      image: "images/product.jpg",
+      status: "active",
+      is_published: 1
+    }
+  ];
+
+  try {
+    const checkStmt = dbAdmin.prepare("SELECT id FROM products WHERE name = ?");
+    const insertStmt = dbAdmin.prepare(`
+      INSERT INTO products (name, description, price, stock, image, status, is_published)
+      VALUES (@name, @description, @price, @stock, @image, @status, @is_published)
+    `);
+
+    for (const product of defaultProducts) {
+      const exists = checkStmt.get(product.name);
+      if (!exists) {
+        insertStmt.run(product);
+        console.log("Auto-added default product:", product.name);
+      }
+    }
+  } catch (err) {
+    console.error("Default products init error:", err);
+  }
+}
+
+ensureProductsOnStart();
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
