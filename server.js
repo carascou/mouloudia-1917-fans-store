@@ -435,15 +435,15 @@ async function ensureAdminOnStart() {
 }
 
 ensureAdminOnStart();
-// حدد هنا الكمية الافتراضية التي تختارها أنت للمنتجات
-const DEFAULT_STOCK = 15;
+// مخزون كبير جداً ليعمل كأنه غير محدود دون مشاكل عند عمليات البيع أو الحسابات الرقمية
+const UNLIMITED_STOCK = 999999;
 
 function ensureProductsOnStart() {
   const defaultProducts = [
     {
       name: "تريكو مولودية 1917",
       description: "قميص رياضي فاخر بالأحمر والأبيض مع شعار النادي وتفاصيل 1917.",
-      stock: DEFAULT_STOCK,
+      stock: UNLIMITED_STOCK,
       image: "",
       status: "active",
       is_published: 1
@@ -451,7 +451,7 @@ function ensureProductsOnStart() {
     {
       name: "Cadre",
       description: "Cadre décoratif Mouloudia 1917.",
-      stock: DEFAULT_STOCK,
+      stock: UNLIMITED_STOCK,
       image: "",
       status: "active",
       is_published: 1
@@ -459,7 +459,7 @@ function ensureProductsOnStart() {
     {
       name: "Porte clés",
       description: "Porte clés Mouloudia 1917.",
-      stock: DEFAULT_STOCK,
+      stock: UNLIMITED_STOCK,
       image: "",
       status: "active",
       is_published: 1
@@ -467,7 +467,7 @@ function ensureProductsOnStart() {
     {
       name: "Casquette",
       description: "Casquette Mouloudia 1917.",
-      stock: DEFAULT_STOCK,
+      stock: UNLIMITED_STOCK,
       image: "",
       status: "active",
       is_published: 1
@@ -475,7 +475,7 @@ function ensureProductsOnStart() {
     {
       name: "Stickers",
       description: "Pack stickers Mouloudia 1917.",
-      stock: DEFAULT_STOCK,
+      stock: UNLIMITED_STOCK,
       image: "",
       status: "active",
       is_published: 1
@@ -483,7 +483,7 @@ function ensureProductsOnStart() {
     {
       name: "Mug",
       description: "Mug Mouloudia 1917.",
-      stock: DEFAULT_STOCK,
+      stock: UNLIMITED_STOCK,
       image: "",
       status: "active",
       is_published: 1
@@ -510,6 +510,7 @@ function ensureProductsOnStart() {
 }
 
 ensureProductsOnStart();
+
 
 const PORT = process.env.PORT || 3000;
 
