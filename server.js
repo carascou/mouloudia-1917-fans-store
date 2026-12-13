@@ -435,14 +435,56 @@ async function ensureAdminOnStart() {
 }
 
 ensureAdminOnStart();
+// حدد هنا الكمية الافتراضية التي تختارها أنت للمنتجات
+const DEFAULT_STOCK = 15;
+
 function ensureProductsOnStart() {
   const defaultProducts = [
     {
       name: "تريكو مولودية 1917",
       description: "قميص رياضي فاخر بالأحمر والأبيض مع شعار النادي وتفاصيل 1917.",
-      price: 2500,
-      stock: 20,
-      image: "images/product.jpg",
+      stock: DEFAULT_STOCK,
+      image: "",
+      status: "active",
+      is_published: 1
+    },
+    {
+      name: "Cadre",
+      description: "Cadre décoratif Mouloudia 1917.",
+      stock: DEFAULT_STOCK,
+      image: "",
+      status: "active",
+      is_published: 1
+    },
+    {
+      name: "Porte clés",
+      description: "Porte clés Mouloudia 1917.",
+      stock: DEFAULT_STOCK,
+      image: "",
+      status: "active",
+      is_published: 1
+    },
+    {
+      name: "Casquette",
+      description: "Casquette Mouloudia 1917.",
+      stock: DEFAULT_STOCK,
+      image: "",
+      status: "active",
+      is_published: 1
+    },
+    {
+      name: "Stickers",
+      description: "Pack stickers Mouloudia 1917.",
+      stock: DEFAULT_STOCK,
+      image: "",
+      status: "active",
+      is_published: 1
+    },
+    {
+      name: "Mug",
+      description: "Mug Mouloudia 1917.",
+      stock: DEFAULT_STOCK,
+      image: "",
       status: "active",
       is_published: 1
     }
@@ -451,8 +493,8 @@ function ensureProductsOnStart() {
   try {
     const checkStmt = dbAdmin.prepare("SELECT id FROM products WHERE name = ?");
     const insertStmt = dbAdmin.prepare(`
-      INSERT INTO products (name, description, price, stock, image, status, is_published)
-      VALUES (@name, @description, @price, @stock, @image, @status, @is_published)
+      INSERT INTO products (name, description, stock, image, status, is_published)
+      VALUES (@name, @description, @stock, @image, @status, @is_published)
     `);
 
     for (const product of defaultProducts) {
@@ -468,6 +510,7 @@ function ensureProductsOnStart() {
 }
 
 ensureProductsOnStart();
+
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
