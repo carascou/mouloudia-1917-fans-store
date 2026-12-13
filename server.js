@@ -435,7 +435,6 @@ async function ensureAdminOnStart() {
 }
 
 ensureAdminOnStart();
-// مخزون كبير جداً ليعمل كأنه غير محدود دون مشاكل عند عمليات البيع أو الحسابات الرقمية
 const UNLIMITED_STOCK = 999999;
 
 function ensureProductsOnStart() {
@@ -443,58 +442,67 @@ function ensureProductsOnStart() {
     {
       name: "تريكو مولودية 1917",
       description: "قميص رياضي فاخر بالأحمر والأبيض مع شعار النادي وتفاصيل 1917.",
+      price: 0,
       stock: UNLIMITED_STOCK,
-      image: "",
+      image: "/images/maillot.jpg",
       status: "active",
       is_published: 1
     },
     {
       name: "Cadre",
       description: "Cadre décoratif Mouloudia 1917.",
+      price: 0,
       stock: UNLIMITED_STOCK,
-      image: "",
+      image: "/images/cadre.jpg",
       status: "active",
       is_published: 1
     },
     {
       name: "Porte clés",
       description: "Porte clés Mouloudia 1917.",
+      price: 0,
       stock: UNLIMITED_STOCK,
-      image: "",
+      image: "/images/porte-cles.jpg",
       status: "active",
       is_published: 1
     },
     {
       name: "Casquette",
       description: "Casquette Mouloudia 1917.",
+      price: 0,
       stock: UNLIMITED_STOCK,
-      image: "",
+      image: "/images/casquette.jpg",
       status: "active",
       is_published: 1
     },
     {
       name: "Stickers",
       description: "Pack stickers Mouloudia 1917.",
+      price: 0,
       stock: UNLIMITED_STOCK,
-      image: "",
+      image: "/images/stickers.jpg",
       status: "active",
       is_published: 1
     },
     {
       name: "Mug",
       description: "Mug Mouloudia 1917.",
+      price: 0,
       stock: UNLIMITED_STOCK,
-      image: "",
+      image: "/images/mug.jpg",
       status: "active",
       is_published: 1
     }
   ];
 
   try {
-    const checkStmt = dbAdmin.prepare("SELECT id FROM products WHERE name = ?");
+    const checkStmt = dbAdmin.prepare("SELECT id, image FROM products WHERE name = ?");
     const insertStmt = dbAdmin.prepare(`
-      INSERT INTO products (name, description, stock, image, status, is_published)
-      VALUES (@name, @description, @stock, @image, @status, @is_published)
+      INSERT INTO products (name, description, price, stock, image, status, is_published)
+      VALUES (@name, @description, @price, @stock, @image, @status, @is_published)
+    `);
+    const updateImageStmt = dbAdmin.prepare(`
+      UPDATE products SET image = @image WHERE id = @id
     `);
 
     for (const product of defaultProducts) {
@@ -502,6 +510,9 @@ function ensureProductsOnStart() {
       if (!exists) {
         insertStmt.run(product);
         console.log("Auto-added default product:", product.name);
+      } else if (product.image && exists.image !== product.image) {
+        updateImageStmt.run({ id: exists.id, image: product.image });
+        console.log("Updated product image:", product.name);
       }
     }
   } catch (err) {
@@ -510,7 +521,6 @@ function ensureProductsOnStart() {
 }
 
 ensureProductsOnStart();
-
 
 const PORT = process.env.PORT || 3000;
 
