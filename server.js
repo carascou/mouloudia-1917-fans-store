@@ -343,17 +343,56 @@ app.get("/api/products", (req, res) => {
 
 // استقبال طلب جديد من الزبون
 app.post("/api/orders", orderLimiter, (req, res, next) => {
-    try {
-        const result = orderQueries.createOrder(req.body);
-        res.status(201).json({
-            message: "تم استلام طلبك بنجاح! سنتصل بك قريباً لتأكيد الطلب.",
-            orderId: result.orderId,
-            total: result.total
-        });
-    } catch (err) {
-        next(err);
+  try {
+    const customerName = String(req.body.customer_name || req.body.name || "").trim();
+    const phone = String(req.body.phone || "").trim();
+    const address = String(req.body.address || req.body.wilaya || "").trim();
+    const total = Number(req.body.total || 0);
+    const items = req.body.items || req.body.cart || [];
+
+    if (!customerName || !phone) {
+      return res.status(400).json({ error: "اسم الزبون ورقم الهاتف مطلوبان" });
     }
+
+    const dbConn = typeof dbAdmin !== "undefined" ? dbAdmin : db;
+
+    dbConn.exec(`
+      CREATE TABLE IF NOT EXISTS orders (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        customer_name TEXT NOT NULL,
+        phone TEXT NOT NULL,
+        address TEXT NOT NULL,
+        items_json TEXT,
+        total INTEGER NOT NULL DEFAULT 0,
+        status TEXT NOT NULL DEFAULT 'pending',
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+      )
+    `);
+
+    const stmt = dbConn.prepare(`
+      INSERT INTO orders (customer_name, phone, address, items_json, total, status)
+      VALUES (@customer_name, @phone, @address, @items_json, @total, 'pending')
+    `);
+
+    const info = stmt.run({
+      customer_name: customerName,
+      phone,
+      address,
+      items_json: JSON.stringify(items),
+      total: Number.isFinite(total) && total >= 0 ? total : 0
+    });
+
+    return res.status(201).json({
+      success: true,
+      message: "تم إرسال الطلب بنجاح! سنتصل بك قريباً لتأكيد الطلب",
+      orderId: info.lastInsertRowid,
+      total
+    });
+  } catch (err) {
+    next(err);
+  }
 });
+
 
 // تقديم واجهة المتجر
 app.use(express.static(path.join(__dirname, "public")));
