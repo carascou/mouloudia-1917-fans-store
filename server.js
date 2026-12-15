@@ -368,7 +368,10 @@ app.post("/api/orders", orderLimiter, (req, res, next) => {
         created_at DATETIME DEFAULT CURRENT_TIMESTAMP
       )
     `);
-
+try {
+  dbConn.exec(`ALTER TABLE orders ADD COLUMN items_json TEXT`);
+} catch (_) {}
+      
     const stmt = dbConn.prepare(`
       INSERT INTO orders (customer_name, phone, address, items_json, total, status)
       VALUES (@customer_name, @phone, @address, @items_json, @total, 'pending')
