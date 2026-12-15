@@ -442,54 +442,54 @@ function ensureProductsOnStart() {
     {
       name: "تريكو مولودية 1917",
       description: "قميص رياضي فاخر بالأحمر والأبيض مع شعار النادي وتفاصيل 1917.",
-      price: 0,
+      price: 2500,
       stock: UNLIMITED_STOCK,
-      image: "/images/maillot.jpg",
+      image: "maillot.jpg",
       status: "active",
       is_published: 1
     },
     {
       name: "Cadre",
       description: "Cadre décoratif Mouloudia 1917.",
-      price: 0,
+      price: 1200,
       stock: UNLIMITED_STOCK,
-      image: "/images/cadre.jpg",
+      image: "cadre.jpg",
       status: "active",
       is_published: 1
     },
     {
       name: "Porte clés",
       description: "Porte clés Mouloudia 1917.",
-      price: 0,
+      price: 350,
       stock: UNLIMITED_STOCK,
-      image: "/images/porte-cles.jpg",
+      image: "porte-cles.jpg",
       status: "active",
       is_published: 1
     },
     {
       name: "Casquette",
       description: "Casquette Mouloudia 1917.",
-      price: 0,
+      price: 2000,
       stock: UNLIMITED_STOCK,
-      image: "/images/casquette.jpg",
+      image: "casquette.jpg",
       status: "active",
       is_published: 1
     },
     {
       name: "Stickers",
       description: "Pack stickers Mouloudia 1917.",
-      price: 0,
+      price: 350,
       stock: UNLIMITED_STOCK,
-      image: "/images/stickers.jpg",
+      image: "stickers.jpg",
       status: "active",
       is_published: 1
     },
     {
       name: "Mug",
       description: "Mug Mouloudia 1917.",
-      price: 0,
+      price: 700,
       stock: UNLIMITED_STOCK,
-      image: "/images/mug.jpg",
+      image: "mug.jpg",
       status: "active",
       is_published: 1
     }
