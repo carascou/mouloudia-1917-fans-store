@@ -377,13 +377,29 @@ try {
       VALUES (@customer_name, @phone, @address, @items_json, @total, 'pending')
     `);
 
-    const info = stmt.run({
-      customer_name: customerName,
-      phone,
-      address,
-      items_json: JSON.stringify(items),
-      total: Number.isFinite(total) && total >= 0 ? total : 0
-    });
+  const computedServerTotal =
+    Number(total) ||
+    (Array.isArray(items) ? items : []).reduce(
+      (sum, item) =>
+        sum +
+        (Number(item.price) || 0) *
+          (Number(item.quantity ?? item.qty) || 1),
+      0
+    );
+
+  const finalTotal =
+    Number.isFinite(computedServerTotal) && computedServerTotal >= 0
+      ? computedServerTotal
+      : 0;
+
+  const info = stmt.run({
+    customer_name: customerName,
+    phone,
+    address,
+    items_json: JSON.stringify(items),
+    total: finalTotal
+  });
+
 
     return res.status(201).json({
       success: true,
